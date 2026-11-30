@@ -67,8 +67,10 @@ source of truth.
   attempt until the learner starts it.
 - A learner has at most one `in_progress` attempt for the same assessment and
   stored level. A new attempt of that assessment and level is rejected while one
-  is `in_progress`; the learner must resume it or wait for its deadline. This
-  applies to diagnostics and mocks and prevents a second concurrent attempt
+  is `in_progress` within its server deadline; the learner must resume it or wait
+  for its deadline. Starting a new attempt must first finalize any attempt already
+  past its deadline, and the check uses server time, not persisted status alone.
+  This applies to diagnostics and mocks and prevents a second concurrent attempt
   after questions have been served. It does not prohibit a retake after
   finalization: an early submission is scored and retained, so it consumes the
   attempt rather than discarding it, and this ADR sets no retake cooldown.
@@ -131,13 +133,18 @@ source of truth.
 ### Questionnaire policy
 
 - Initial blueprints, diagnostics and mocks use the `excluded` questionnaire mode.
-  They contain no EDQ items, time allocation or responses. The immutable blueprint
-  and attempt snapshots record the mode explicitly; an absent value is not a mode.
+  They contain no EDQ items, time allocation or responses. New-format immutable
+  blueprint and attempt snapshots record the mode explicitly; in the new format an
+  absent value is not a mode.
+- Format-1 and format-2 versions predate the field. They are grandfathered as
+  having no questionnaire, equivalent to `excluded` for behavior, and remain
+  verifiable and servable under their stored format without rewriting.
+  Required-field validation applies only to the new configuration format.
 - This extends
   [ADR 0025](0025-versioned-blueprint-activation-and-attempt-snapshots.md)'s
-  blueprint configuration and snapshot contract: the questionnaire mode is a
-  required field that validation enforces, with no implicit default, and
-  validation rejects a missing or `scored` value.
+  blueprint configuration and snapshot contract: in the new configuration format
+  the questionnaire mode is a required field that validation enforces, with no
+  implicit default, and validation rejects a missing or `scored` value.
 - The only permitted future mode is `unscored`, and enabling it requires a new
   immutable blueprint version with an explicit configuration format. It cannot
   modify an existing blueprint or historical attempt.
@@ -204,9 +211,10 @@ source of truth.
   cells and totals; derive the deadline from the immutable configuration; create no
   attempt before start.
 - **S07.3 / #55:** enforce the server deadline, late-write rejection, empty-submission
-  rejection, single-active-attempt rejection, idempotent finalization, the four
-  lifecycle states, zero-answer abandonment, unanswered mock scoring and
-  diagnostic-only answered-item mastery.
+  rejection, single-active-attempt rejection after server-time finalization of any
+  over-deadline attempt, idempotent finalization, the four lifecycle states,
+  zero-answer abandonment, unanswered mock scoring and diagnostic-only
+  answered-item mastery.
 - **S07.4 / #56:** display server-derived time, block resume after expiry, block a
   duplicate active attempt, show expired and abandoned states honestly, and never
   expose answer keys during an active attempt.
@@ -231,23 +239,23 @@ source of truth.
 
 ## Scenarios
 
-| Scenario                                                   | Expected behavior                                                                                                                                                                 |
-| ---------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Learner disconnects or closes the tab before the deadline  | Resume later with the same answers, choice order, snapshots and deadline. The clock keeps running.                                                                                |
-| Learner returns on another device before the deadline      | Resume the same attempt. No second attempt or deadline is created.                                                                                                                |
-| Learner starts another attempt while one is in progress    | Reject the new attempt; the existing attempt remains resumable until its deadline.                                                                                                |
-| Learner returns after the deadline                         | No resume and no answer writes. Any access finalizes the attempt and shows the terminal result or abandoned state.                                                                |
-| Deadline passes with scored answers                        | Finalize as `expired`; evaluate scored answers; unanswered mock items are incorrect; a diagnostic counts with answered-item mastery only.                                         |
-| Deadline passes with zero scored answers                   | Finalize as `abandoned`; no score, evidence, unlock or review; allow a new attempt.                                                                                               |
-| Learner submits with no scored answers before the deadline | Reject the submission; the attempt stays `in_progress`. At the deadline, finalize as `abandoned` if it still has no scored answers, or as `expired` if scored answers were saved. |
-| Learner submits after the deadline                         | Finalize first: `expired` if scored answers exist, otherwise `abandoned`. A post-deadline submission never leaves the attempt `in_progress`.                                      |
-| Learner submits early and starts another attempt           | Allowed as a retake after the first attempt is finalized and scored; no second concurrent attempt exists.                                                                         |
-| Manual submission and scheduled finalization race          | Both return one terminal result; no double scoring or evidence.                                                                                                                   |
-| Answer write races the deadline                            | Only a server-committed pre-deadline answer counts; no grace period.                                                                                                              |
-| Learner is suspended with an attempt in progress           | Access is blocked, but the deadline is unchanged and finalization still follows this policy.                                                                                      |
-| Learner requests deletion of an attempt                    | No learner delete control or admin hard delete. Account deletion follows the separate de-identification-or-deletion workflow, which is not yet designed or approved.              |
-| Future blueprint enables the EDQ                           | Require a new immutable version, `unscored` mode, separate responses and explicit timing; never affect score, mastery or readiness.                                               |
-| Historical attempt predates an EDQ-enabled blueprint       | Keep its recorded `excluded` mode and immutable result; do not add questionnaire content retroactively.                                                                           |
+| Scenario                                                                    | Expected behavior                                                                                                                                                                           |
+| --------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Learner disconnects or closes the tab before the deadline                   | Resume later with the same answers, choice order, snapshots and deadline. The clock keeps running.                                                                                          |
+| Learner returns on another device before the deadline                       | Resume the same attempt. No second attempt or deadline is created.                                                                                                                          |
+| Learner starts another attempt while one is in progress within its deadline | Reject the new attempt; the existing attempt remains resumable until its deadline. If the existing attempt is already past its deadline, finalize it first and then permit the new attempt. |
+| Learner returns after the deadline                                          | No resume and no answer writes. Any access finalizes the attempt and shows the terminal result or abandoned state.                                                                          |
+| Deadline passes with scored answers                                         | Finalize as `expired`; evaluate scored answers; unanswered mock items are incorrect; a diagnostic counts with answered-item mastery only.                                                   |
+| Deadline passes with zero scored answers                                    | Finalize as `abandoned`; no score, evidence, unlock or review; allow a new attempt.                                                                                                         |
+| Learner submits with no scored answers before the deadline                  | Reject the submission; the attempt stays `in_progress`. At the deadline, finalize as `abandoned` if it still has no scored answers, or as `expired` if scored answers were saved.           |
+| Learner submits after the deadline                                          | Finalize first: `expired` if scored answers exist, otherwise `abandoned`. A post-deadline submission never leaves the attempt `in_progress`.                                                |
+| Learner submits early and starts another attempt                            | Allowed as a retake after the first attempt is finalized and scored; no second concurrent attempt exists.                                                                                   |
+| Manual submission and scheduled finalization race                           | Both return one terminal result; no double scoring or evidence.                                                                                                                             |
+| Answer write races the deadline                                             | Only a server-committed pre-deadline answer counts; no grace period.                                                                                                                        |
+| Learner is suspended with an attempt in progress                            | Access is blocked, but the deadline is unchanged and finalization still follows this policy.                                                                                                |
+| Learner requests deletion of an attempt                                     | No learner delete control or admin hard delete. Account deletion follows the separate de-identification-or-deletion workflow, which is not yet designed or approved.                        |
+| Future blueprint enables the EDQ                                            | Require a new immutable version, `unscored` mode, separate responses and explicit timing; never affect score, mastery or readiness.                                                         |
+| Historical attempt predates an EDQ-enabled blueprint                        | Keep its recorded `excluded` mode and immutable result; do not add questionnaire content retroactively.                                                                                     |
 
 ## Consequences
 
