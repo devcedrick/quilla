@@ -413,7 +413,7 @@ Activation requires integration of the seven initial 270-question seed families 
 - The server is authoritative for timing and idempotently finalizes expired attempts. Only answers committed before the deadline are scored.
 - Each attempt starts with a fixed server deadline and is resumable only while that deadline has not passed; interruption, suspension or a preference change never pauses or extends it.
 - Progress is autosaved and survives browser interruption on any authorized device without extending the deadline.
-- An attempt with at least one scored answer becomes `expired` and is scored; unanswered scored items count as incorrect and the result is read-only.
+- At the deadline, an attempt with at least one scored answer becomes `expired` and is scored; unanswered scored items count as incorrect and the result is read-only. An early learner submission with at least one scored answer becomes `submitted` under the same scoring rules.
 - An attempt with no scored answers at the deadline becomes `abandoned` with no result or evidence and does not count as a completed mock; an empty submission is rejected and does not end the attempt early.
 - Each new-format mock records its questionnaire mode in the immutable snapshot; initial new-format mocks record `excluded`. A legacy format-1 or format-2 mock snapshot without the field is treated as equivalent to `excluded` and is never rewritten.
 - Questionnaire content never contributes to a score, passing reference, pass/fail result, mastery, readiness, streak or analytics calculation, and a `scored` mode is rejected.

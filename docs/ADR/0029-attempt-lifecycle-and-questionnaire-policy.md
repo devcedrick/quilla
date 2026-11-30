@@ -72,8 +72,8 @@ source of truth.
   past its deadline, and the check uses server time, not persisted status alone.
   This applies to diagnostics and mocks and prevents a second concurrent attempt
   after questions have been served. It does not prohibit a retake after
-  finalization: an early submission is scored and retained, so it consumes the
-  attempt rather than discarding it, and this ADR sets no retake cooldown.
+  finalization: an early submission is scored and retained as a finalized attempt
+  rather than a discard, and this ADR sets no retake cooldown.
 
 ### Submission, expiry and abandonment
 
@@ -85,8 +85,8 @@ source of truth.
   scored attempt rather than a discard. Because this ADR sets no retake cooldown or
   minimum-answer threshold, a learner can start another attempt after such a
   submission; the empty-submission rule closes only the zero-answer cancel path.
-  This ADR accepts that residual question-harvesting risk; a cooldown or threshold
-  would be a separate policy decision.
+  This ADR deliberately accepts that residual question-harvesting risk as a product
+  decision; a cooldown or threshold would require a separate policy decision.
 - At the deadline, an attempt with scored answers finalizes as `expired`. Scored
   answers are evaluated; mock items without an answer count as incorrect. For the
   diagnostic, only answered items create mastery evidence, unanswered items remain
@@ -274,8 +274,8 @@ An empty submission is rejected rather than treated as a cancel, so it cannot be
 used to discard the attempt and draw a replacement after viewing the served
 questions. This closes only the zero-answer path: a learner can submit one scored
 answer and later retake, which is a scored retake rather than a discard, and this
-ADR accepts the residual risk of a fresh served set. A cooldown or minimum-answer
-rule would be a separate policy decision. If UX testing later shows a need for a
+ADR deliberately accepts the residual risk of a fresh served set. A cooldown or
+minimum-answer rule would be a separate policy decision. If UX testing later shows a need for a
 pre-answer cancel action, it can be added without changing the deadline, retention
 or evidence rules.
 
