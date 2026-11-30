@@ -225,8 +225,9 @@ source of truth.
   only for denied statuses, and cover both locked and granted cases against the real
   result union.
 - **S08.1 / #59:** list retained `submitted` and `expired` attempts for the owner
-  with review access, show `abandoned` attempts in history without review content,
-  return immutable snapshots, and never update mastery or readiness on read.
+  with review access and return their immutable snapshots; show `abandoned` attempts
+  in history with only terminal state and non-content metadata, exposing no review
+  content or served snapshots; and never update mastery or readiness on read.
 - Where an open issue's acceptance criteria predate this ADR, this contract governs
   and the issue must be updated before implementation. In particular, #55's
   "Auto-submit expired attempts" means server finalization to `expired`, not a
