@@ -372,7 +372,7 @@ Activation requires integration of the seven initial 270-question seed families 
 
 ### Questionnaire policy
 
-- Initial blueprints, diagnostics and mocks use the `excluded` questionnaire mode: they contain no Examinee Descriptive Questionnaire (EDQ) items, time allocation or responses. The immutable blueprint and attempt snapshots record the mode explicitly, and an absent value is not a mode.
+- Initial blueprints, diagnostics and mocks use the `excluded` questionnaire mode: they contain no Examinee Descriptive Questionnaire (EDQ) items, time allocation or responses. New-format immutable blueprint and attempt snapshots record the mode explicitly, and an absent value is not a mode in the new format. Format-1 and format-2 versions and snapshots predate the field; an absent mode there is treated as equivalent to `excluded`, remains verifiable and servable under its stored format, and is never backfilled or rewritten.
 - The only permitted future mode is `unscored`. Enabling it requires a new immutable blueprint version with an explicit configuration; it cannot modify an existing blueprint or historical attempt.
 - Questionnaire items are optional and skippable. They are not question-bank questions, have no correct answer, concept, difficulty, subject allocation or eligibility rule, and are stored as a separate response type rather than mixed with scored answers.
 - Questionnaire responses never affect the score, passing reference, pass/fail result, diagnostic completion, guidance unlock, mastery, readiness, streaks, question analytics or adaptive recommendations. Unanswered questionnaire items are not incorrect answers.
@@ -415,7 +415,7 @@ Activation requires integration of the seven initial 270-question seed families 
 - Progress is autosaved and survives browser interruption on any authorized device without extending the deadline.
 - An attempt with at least one scored answer becomes `expired` and is scored; unanswered scored items count as incorrect and the result is read-only.
 - An attempt with no scored answers at the deadline becomes `abandoned` with no result or evidence and does not count as a completed mock; an empty submission is rejected and does not end the attempt early.
-- Each mock records its questionnaire mode in the immutable snapshot; initial mocks record `excluded`.
+- Each new-format mock records its questionnaire mode in the immutable snapshot; initial new-format mocks record `excluded`. A legacy format-1 or format-2 mock snapshot without the field is treated as equivalent to `excluded` and is never rewritten.
 - Questionnaire content never contributes to a score, passing reference, pass/fail result, mastery, readiness, streak or analytics calculation, and a `scored` mode is rejected.
 - Difficulty may be relaxed only within the same subject using the active blueprint's ordered fallback; level, subject, language, and concept requirements remain fixed, and unresolved coverage gaps block start with an actionable message.
 - Results show overall score, pass/fail against the blueprint reference, and subject and concept breakdowns.

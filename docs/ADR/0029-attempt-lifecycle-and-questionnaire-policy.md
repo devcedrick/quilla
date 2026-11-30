@@ -255,7 +255,7 @@ source of truth.
 | Learner is suspended with an attempt in progress                            | Access is blocked, but the deadline is unchanged and finalization still follows this policy.                                                                                                |
 | Learner requests deletion of an attempt                                     | No learner delete control or admin hard delete. Account deletion follows the separate de-identification-or-deletion workflow, which is not yet designed or approved.                        |
 | Future blueprint enables the EDQ                                            | Require a new immutable version, `unscored` mode, separate responses and explicit timing; never affect score, mastery or readiness.                                                         |
-| Historical attempt predates an EDQ-enabled blueprint                        | Keep its recorded `excluded` mode and immutable result; do not add questionnaire content retroactively.                                                                                     |
+| Historical attempt predates an EDQ-enabled blueprint                        | Treat a legacy attempt without a recorded mode as equivalent to `excluded`, keep its immutable result, and do not backfill the mode or add questionnaire content retroactively.             |
 
 ## Consequences
 
