@@ -149,13 +149,14 @@ source of truth.
   immutable blueprint version with an explicit configuration format. It cannot
   modify an existing blueprint or historical attempt.
 - The current format-2 configuration and both `cse-*-2027-v3` offline fixtures
-  predate this decision and do not carry the field. The migration updates those
-  fixture configurations in place to record `excluded`, adds the field to the new
-  configuration format's validator and to that format's canonical normalized
-  configuration, so `blueprintContentHash` includes it only for the new format while
-  format-1 and format-2 normalization and digests stay frozen, and re-pins the
-  seed-blueprint fixture digest
-  through the separately reviewed pin required by ADR 0027. Because ADR 0027's
+  predate this decision and do not carry the field. The migration re-encodes those
+  fixture configurations under the new configuration format, including its format
+  version, and records `excluded`. It adds the field to the new format's validator
+  and canonical normalized configuration and re-pins the seed-blueprint fixture
+  digest through the separately reviewed pin required by ADR 0027. The mode is
+  hashed only for the new format; format-1 and format-2 normalization and digests
+  stay frozen. A fixture that carries the questionnaire field while declaring
+  format 1 or 2 must fail closed rather than be installed. Because ADR 0027's
   installer can install those fixtures independently, S07.2 / #54 must land
   before any v3 installation or activation; no v3 version may be installed
   without the mode. An installed format-2 version remains verifiable under its
@@ -204,8 +205,9 @@ source of truth.
   questionnaire mode, include that mode in the new format's canonical normalized
   configuration and `blueprintContentHash` through a format-scoped normalization
   branch, keep format-1 and format-2 normalization and digests unchanged with
-  regression tests for their existing digests, update both v3 offline fixtures to
-  `excluded`, re-pin the seed-blueprint fixture digest under ADR 0027, and land
+  regression tests for their existing digests, re-encode both v3 offline fixtures
+  under the new format with `excluded`, re-pin the seed-blueprint fixture digest
+  under ADR 0027, and land
   before any v3 installation or activation while keeping format-1 and format-2
   verification for existing versions. Snapshot the questionnaire mode; keep EDQ items outside scored
   cells and totals; derive the deadline from the immutable configuration; create no

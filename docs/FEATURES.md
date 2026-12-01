@@ -216,9 +216,9 @@ As a learner, I want my performance tracked by concept so I can understand exact
 ### Edge cases
 
 - A concept has only one or two answered questions, producing low confidence.
-- A question is reclassified after an older attempt was submitted.
+- A question is reclassified after an older attempt was finalized (`submitted`, or `expired` with scored answers).
 - The same concept appears across multiple practice modes.
-- A submission is retried and could update mastery twice.
+- A finalization is retried and could update mastery twice.
 - A learner answers unusually quickly, but speed should not change the score in the first release.
 - A concept belongs to both levels and the learner changes preferred level.
 
@@ -234,7 +234,7 @@ As a learner, I want my performance tracked by concept so I can understand exact
 - Only server-committed answers in eligible activities update mastery. For timed attempts, answers in both `submitted` and `expired` attempts count; `abandoned` attempts never update mastery.
 - Every update retains the originating attempt, its level, and the question version and canonical concept served during the attempt.
 - Mastery evidence belongs to the learner and canonical concept. Evidence for the same concept genuinely shared by both levels is reused across levels; distinct concepts, including level-specific concepts, remain separate.
-- Changing preferred level or submitting another diagnostic never deletes or resets prior mastery evidence. Shared evidence does not unlock another level's diagnostic-dependent features.
+- Changing preferred level or finalizing another diagnostic (`submitted`, or `expired` with scored answers) never deletes or resets prior mastery evidence. Shared evidence does not unlock another level's diagnostic-dependent features.
 - Mastery remains between 0 and 1, and confidence grows with meaningful sample size.
 - Status is derived consistently as unseen, learning, familiar, proficient, or mastered.
 - Duplicate submissions cannot double-count answers.
