@@ -126,10 +126,10 @@ describe("offline import planning", () => {
       );
       // The one-time seed exception is bound to these exact reviewed bytes.
       expect(p.planChecksum).toBe(
-        "71636e194e0e88c443478243a8f3a38276a111c0aaec813b08c9447689e29f38",
+        "ffffcb83afccc6641ae70c09a63d78aea2a413fa05c7dccd094ed888dcfa260d",
       );
       expect(p.inventoryHash).toBe(
-        "c793d1fa22c9db9de587924f8ba55686001a54ade0ebce3ae1386488ea5f11e0",
+        "0d2b6515bf41b0f070609ec3d89716ae38213dfe271a4dadab397ec178fbab19",
       );
     } finally {
       network.mockRestore();

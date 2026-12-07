@@ -1,6 +1,21 @@
 # Family 01 seed validation
 
-## Current revision 5 — editorial quality repair
+## Current revision 6 — asset byte re-encode
+
+- Date: 2026-11-28; [manifest](../../content/question-bank/family-01/manifest.json), revision 6.
+- Result: **PASS — 270 questions, 33 references, nine assets; zero errors and warnings.**
+- Dataset SHA-256: `1e19c8cf541fbc2c17e7304c3a6271dd0a57cd164e81310bf20ad123b1b27d8c`.
+- Question-record fingerprint: `c210317d778e5a9edd74d1557791ca54a02687f265739ea6af0d13f65c7298e9`
+  (unchanged; no question record changed).
+- Nine Family 01 chart PNGs exceeded the protected 1 MiB asset limit enforced by the
+  upload path. Each was re-encoded as a max-fidelity 256-colour palette PNG at its
+  original dimensions (442–557 KiB), so no reference, question, layout or media type
+  changed. Only the nine image files and their `sha256` metadata changed.
+- Because asset records feed the dataset checksum, this revision replaces the
+  previously pinned dataset and import plan checksums. The current plan and inventory
+  pins live in [the rehearsal document](development-import-rehearsal.md).
+
+## Historical revision 5 — editorial quality repair
 
 - Date: 2026-11-01; [manifest](../../content/question-bank/family-01/manifest.json), revision 5.
 - Result: **PASS — 270 questions, 33 references, nine assets; zero errors and warnings.**
@@ -37,7 +52,7 @@ estimate, not empirical learner calibration or publication permission.
 ## Historical revision 4 evidence
 
 The report below preserves the previous revision's identities and checks. Where
-content or difficulty rationale differs, revision 5 and its item-level report above
+content or difficulty rationale differs, revision 6 and its byte re-encode note above
 are current.
 
 - Run date: 2026-11-01.
