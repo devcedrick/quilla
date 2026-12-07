@@ -266,3 +266,65 @@ registered and production is absent.
 - **Editorial or content approval:** not established. Installing and activating
   blueprints is not question-bank publication, exam readiness or the deferred #98
   audit.
+
+## S19.8 development execution (recorded 2026-12-07)
+
+This section records the first live developer bootstrap against the development
+deployment. It supersedes the "not attempted" status in the S19.8a and S19.8b
+sections above for the current state; those dated sections remain accurate for the
+dates they were written.
+
+- Deployment: `quilla-dev` (`perceptive-dodo-136`).
+- Successful run: `jn76frk3zcyjynxzmf1s1bhcmh8k20gz`.
+- Result: `complete` — 2,214 items staged and 2,214 processed with zero failures
+  (1,890 questions, 265 references and 59 assets).
+- Verified after the run: 1,890 `published` question versions, 265 references and
+  59 `verified` assets, each bound to a Convex storage ID.
+- Taxonomy: `cse-taxonomy-2027-v2` sealed and verified (`matchesExpected: true`).
+- Blueprints: Professional and Subprofessional v3 active and verified at revision 3
+  (`matchesExpected: true`).
+- Bootstrap window: `SEED_BOOTSTRAP_ENABLED` removed from the deployment after the
+  run.
+
+### Pins recorded
+
+- Frozen plan checksum:
+  `ffffcb83afccc6641ae70c09a63d78aea2a413fa05c7dccd094ed888dcfa260d`.
+- Ordered inventory checksum:
+  `0d2b6515bf41b0f070609ec3d89716ae38213dfe271a4dadab397ec178fbab19`.
+- Family-01 manifest revision 6, dataset checksum
+  `1e19c8cf541fbc2c17e7304c3a6271dd0a57cd164e81310bf20ad123b1b27d8c`.
+
+The plan was re-pinned because nine Family-01 chart PNGs exceeded the protected
+1 MiB asset limit and were re-encoded in a companion change (#115). The question
+record fingerprint is unchanged by that re-encode.
+
+### Failure and recovery
+
+An earlier run (`jn77860gdergts5xws0bdxamwd8k2myg`) paused before completion and was
+rolled back. Its one abandoned pending asset reservation was cleared. Rollback is
+archive-only: it archives bootstrap-published versions and deletes no questions or
+attempt history.
+
+### Status and caveats
+
+- This is a **development-only** execution. No production deployment, target
+  registration or content write occurred, and production remains unauthorized.
+- The pause/rollback and re-apply rehearsal required by #106 has **not** been run.
+  It is blocked until #54 lands with the questionnaire `excluded` mode.
+- The v3 blueprints on this deployment are **pre-#54** format-2 fixtures and are
+  grandfathered. ADR 0029 requires #54 before the final blueprint installation or
+  activation, and the fixture digest will change, so this evidence is
+  **provisional** and does not close #106.
+- Bootstrap acceptance is not ordinary editorial review and does not satisfy #98.
+- The counts above are recorded from the apply run. They were not re-read against
+  the deployment while writing this record because no deployment credential was
+  supplied for a read-only re-check.
+
+### Read-only re-verification
+
+```powershell
+node scripts/bootstrap-question-bank.mjs --verify-taxonomy --target quilla-dev --deployment <development-name> --json
+node scripts/bootstrap-question-bank.mjs --verify-blueprints --target quilla-dev --deployment <development-name> --json
+node scripts/bootstrap-question-bank.mjs --status --target quilla-dev --deployment <development-name> --run jn76frk3zcyjynxzmf1s1bhcmh8k20gz --json
+```
