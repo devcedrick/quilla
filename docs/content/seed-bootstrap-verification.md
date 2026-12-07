@@ -23,7 +23,7 @@ Output:
 
 ```text
 dry-run: 1890 questions, 265 references, 59 images
-Plan checksum: ffffcb83afccc6641ae70c09a63d78aea2a413fa05c7dccd094ed888dcfa260d
+Plan checksum: 71636e194e0e88c443478243a8f3a38276a111c0aaec813b08c9447689e29f38
 No writes performed.
 Bootstrap acceptance is not independent editorial review; exam readiness not evaluated.
 ```

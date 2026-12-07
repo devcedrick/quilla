@@ -9,7 +9,7 @@
   (unchanged; no question record changed).
 - Nine Family 01 chart PNGs exceeded the protected 1 MiB asset limit enforced by the
   upload path. Each was re-encoded as a max-fidelity 256-colour palette PNG at its
-  original dimensions (442–557 KiB), so no reference, question, layout or media type
+  original dimensions (432–544 KiB), so no reference, question, layout or media type
   changed. Only the nine image files and their `sha256` metadata changed.
 - Because asset records feed the dataset checksum, this revision replaces the
   previously pinned dataset and import plan checksums. The current plan and inventory

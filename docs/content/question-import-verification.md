@@ -15,7 +15,7 @@ does not establish semantic originality or replace #98.
 
 | Family | Manifest revision | Questions | References | Images | Dataset SHA-256                                                    |
 | ------ | ----------------- | --------- | ---------- | ------ | ------------------------------------------------------------------ |
-| 01     | 6                 | 270       | 33         | 9      | `1e19c8cf541fbc2c17e7304c3a6271dd0a57cd164e81310bf20ad123b1b27d8c` |
+| 01     | 5                 | 270       | 33         | 9      | `5719ab3ab51f53ef362dbaf25af624467719df184905388f73eeb295658de7df` |
 | 02     | 4                 | 270       | 60         | 10     | `de9d8f96bea926512a1dedb38addf41c18a11e86b673337df04d6c1c398ee728` |
 | 03     | 2                 | 270       | 34         | 10     | `b23cf7d1875e3e74e21a030fdab75686fa5b48490872ab7158d017741a144e39` |
 | 04     | 2                 | 270       | 32         | 5      | `08b295229d83bb3f807448ada1f31b6e677e8282e36cf1dc3795c5eb339972ff` |
@@ -24,9 +24,9 @@ does not establish semantic originality or replace #98.
 | 07     | 1                 | 270       | 34         | 10     | `e34caf69c8cc0fab5de2418c1459f6dd49f4ed9c7884273e826401bfb4b1689b` |
 
 Portable plan checksum:
-`ffffcb83afccc6641ae70c09a63d78aea2a413fa05c7dccd094ed888dcfa260d`.
+`71636e194e0e88c443478243a8f3a38276a111c0aaec813b08c9447689e29f38`.
 Ordered inventory checksum:
-`0d2b6515bf41b0f070609ec3d89716ae38213dfe271a4dadab397ec178fbab19`.
+`c793d1fa22c9db9de587924f8ba55686001a54ade0ebce3ae1386488ea5f11e0`.
 These identify the offline snapshot, not deployment-specific database IDs.
 
 ## Checks
@@ -87,3 +87,21 @@ run. No credentials, live data, question-bank source edits, deployments, imports
 publication were involved in this verification. The maintainer subsequently authorized commits, a push
 and a new issue-linked PR. The preexisting audit stash was preserved. See the
 [runbook](question-import-runbook.md) for future authorized use.
+
+## Revision 6 update (2026-11-28)
+
+The snapshot table and checksums above are the 2026-11-08/10 #95 verification and
+are preserved unchanged. Nine Family 01 chart PNGs were later re-encoded to fit the
+protected 1 MiB asset limit, which advances Family 01 to revision 6 and changes its
+dataset checksum and the frozen plan/inventory checksums:
+
+- Family 01 (revision 6) dataset SHA-256:
+  `1e19c8cf541fbc2c17e7304c3a6271dd0a57cd164e81310bf20ad123b1b27d8c`.
+- Frozen plan checksum:
+  `ffffcb83afccc6641ae70c09a63d78aea2a413fa05c7dccd094ed888dcfa260d`.
+- Ordered inventory checksum:
+  `0d2b6515bf41b0f070609ec3d89716ae38213dfe271a4dadab397ec178fbab19`.
+
+These current pins are also recorded in
+[the rehearsal document](development-import-rehearsal.md) and
+[the Family 01 validation report](family01-validation.md).

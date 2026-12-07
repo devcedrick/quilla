@@ -140,6 +140,12 @@ reservations. A pending asset reservation is reusable only by its uploader; if t
 bytes were never uploaded, it requires a separately authorized reconciliation
 operation. No automatic takeover or storage sweep is provided.
 
+The same rule applies after a re-encode. If a failed attempt reserved an asset and
+the same asset ID later carries different bytes, preflight reports a target
+conflict, and the abandoned pending reservation must be reconciled through that
+separately authorized operation before retrying. Clearing it by hand or editing the
+database directly is not a supported path.
+
 Resume reads the server checkpoint rather than trusting local progress. A lost
 response after a committed batch or verified upload does not cause duplicate
 content. Same-plan completed reruns add no success audit events. Different plans
