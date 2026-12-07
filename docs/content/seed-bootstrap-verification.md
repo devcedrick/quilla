@@ -266,3 +266,101 @@ registered and production is absent.
 - **Editorial or content approval:** not established. Installing and activating
   blueprints is not question-bank publication, exam readiness or the deferred #98
   audit.
+
+## S19.8 development execution (recorded 2026-12-07)
+
+This section records the first live developer bootstrap against the development
+deployment. It supersedes the "not attempted" status in the S19.8a and S19.8b
+sections above for the current state; those dated sections remain accurate for the
+dates they were written.
+
+### Run record
+
+- Deployment: `quilla-dev` (`perceptive-dodo-136`), an already-registered
+  development target.
+- Successful run: `jn76frk3zcyjynxzmf1s1bhcmh8k20gz`.
+- Result: `complete` — the run header reports 2,214 items expected and 2,214
+  processed with zero failures. The frozen plan breaks down as 1,890 questions,
+  265 references and 59 assets.
+- Post-run verification reported `cse-taxonomy-2027-v2` sealed
+  (`matchesExpected: true`) and the Professional and Subprofessional v3 blueprints
+  active at revision 3 (`matchesExpected: true`).
+- Bootstrap window: `SEED_BOOTSTRAP_ENABLED` was removed from the deployment after
+  the run.
+
+### Pins recorded
+
+- Frozen plan checksum:
+  `ffffcb83afccc6641ae70c09a63d78aea2a413fa05c7dccd094ed888dcfa260d`.
+- Ordered inventory checksum:
+  `0d2b6515bf41b0f070609ec3d89716ae38213dfe271a4dadab397ec178fbab19`.
+- Family-01 manifest revision 6, dataset checksum
+  `1e19c8cf541fbc2c17e7304c3a6271dd0a57cd164e81310bf20ad123b1b27d8c`.
+
+The plan and inventory checksums bind this run to the exact frozen corpus. The
+seven-family manifest revisions and checksums are recorded in the frozen-corpus
+table in
+[the development import rehearsal](development-import-rehearsal.md#frozen-corpus).
+
+The plan was re-pinned because nine Family-01 chart PNGs exceeded the protected
+1 MiB asset limit and were re-encoded in a companion change (#115). The question
+record fingerprint is unchanged by that re-encode.
+
+### What the apply run does and does not prove
+
+`--apply` verifies the plan and reads back only the run header; it returns the
+frozen policy counts rather than recounting the database. The apply run therefore
+proves that all 2,214 entries were staged and processed in order and that the run
+reached `complete`. It does **not** by itself prove the deployed record states or
+the `bootstrap_acceptance` evidence on every published version. These still require
+an independent read-only database recount, which this record does not yet contain:
+
+- 1,890 `published` question versions, 270 per family;
+- 265 reference records;
+- 59 `verified` assets, each bound to a Convex storage ID.
+
+Only the asset records carry a Convex `storageId`; question versions and references
+do not. The read-only commands below verify run status, taxonomy and blueprints, but
+they do not recount these records.
+
+### Failure and recovery
+
+An earlier run (`jn77860gdergts5xws0bdxamwd8k2myg`) paused before completion and was
+rolled back. Rollback is archive-only: it archives bootstrap-published versions and
+deletes no questions or attempt history. It does not release pending asset
+reservations; the runbook's separately authorized reconciliation step applies to any
+such reservation before a retry. This record does not assert any specific
+out-of-band mutation.
+
+### Status and caveats
+
+- This is a **development-only** execution on the already-registered `quilla-dev`
+  target. No production deployment, production target registration or production
+  content write occurred, and production remains unauthorized.
+- **Approval record:** a durable issue, pull request or comment reference naming
+  this exact deployment and its expected writes is not yet attached to #106, so that
+  recorded reference remains an outstanding precondition.
+- The pause/rollback and re-apply rehearsal required by #106 has **not** been run.
+  This is a deliberate scheduling decision so the re-apply uses the final post-#54
+  blueprint fixtures; the question-bank rehearsal itself does not depend on #54.
+- The v3 blueprints were installed and activated **after** ADR 0029 took effect.
+  That decision requires #54 to land before any v3 installation or activation, so
+  the current development activation is **non-compliant**, not a grandfathered
+  pre-decision fixture. It must be superseded or deactivated, or reinstalled from
+  the post-#54 fixtures. This evidence is therefore **provisional** and does not
+  close #106.
+- Independent database counts and per-version `bootstrap_acceptance` evidence are
+  still outstanding, so #106's verification acceptance criterion is not met by this
+  record.
+- Bootstrap acceptance is not ordinary editorial review and does not satisfy #98.
+- The counts in the run record come from the apply run and the frozen plan. They
+  were not re-read against the deployment while writing this record because no
+  deployment credential was supplied for a read-only re-check.
+
+### Read-only re-verification
+
+```powershell
+node scripts/bootstrap-question-bank.mjs --verify-taxonomy --target quilla-dev --deployment <development-name> --json
+node scripts/bootstrap-question-bank.mjs --verify-blueprints --target quilla-dev --deployment <development-name> --json
+node scripts/bootstrap-question-bank.mjs --status --target quilla-dev --deployment <development-name> --run jn76frk3zcyjynxzmf1s1bhcmh8k20gz --json
+```
