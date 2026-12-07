@@ -31,13 +31,13 @@ The one-time exception is bound to the exact offline plan produced by
 - **1,890 questions**, seven families at 270 each.
 - **265 references** and **59 images**.
 - Plan checksum:
-  `71636e194e0e88c443478243a8f3a38276a111c0aaec813b08c9447689e29f38`
+  `ffffcb83afccc6641ae70c09a63d78aea2a413fa05c7dccd094ed888dcfa260d`
 - Inventory checksum:
-  `c793d1fa22c9db9de587924f8ba55686001a54ade0ebce3ae1386488ea5f11e0`
+  `0d2b6515bf41b0f070609ec3d89716ae38213dfe271a4dadab397ec178fbab19`
 
 | Family | Manifest revision | Questions | References | Images | Manifest SHA-256                                                   |
 | ------ | ----------------- | --------- | ---------- | ------ | ------------------------------------------------------------------ |
-| 01     | 5                 | 270       | 33         | 9      | `5719ab3ab51f53ef362dbaf25af624467719df184905388f73eeb295658de7df` |
+| 01     | 6                 | 270       | 33         | 9      | `1e19c8cf541fbc2c17e7304c3a6271dd0a57cd164e81310bf20ad123b1b27d8c` |
 | 02     | 4                 | 270       | 60         | 10     | `de9d8f96bea926512a1dedb38addf41c18a11e86b673337df04d6c1c398ee728` |
 | 03     | 2                 | 270       | 34         | 10     | `b23cf7d1875e3e74e21a030fdab75686fa5b48490872ab7158d017741a144e39` |
 | 04     | 2                 | 270       | 32         | 5      | `08b295229d83bb3f807448ada1f31b6e677e8282e36cf1dc3795c5eb339972ff` |
@@ -166,7 +166,7 @@ node scripts/bootstrap-question-bank.mjs --install-taxonomy --target quilla-dev 
 node scripts/bootstrap-question-bank.mjs --status --target quilla-dev --deployment <development-name> --run <run-id> --json
 
 # Import, accept and publish the exact plan with deployment credentials.
-node scripts/bootstrap-question-bank.mjs --apply --target quilla-dev --deployment <development-name> --expect-plan 71636e194e0e88c443478243a8f3a38276a111c0aaec813b08c9447689e29f38 --checkpoint <private-checkpoint-path> --json
+node scripts/bootstrap-question-bank.mjs --apply --target quilla-dev --deployment <development-name> --expect-plan ffffcb83afccc6641ae70c09a63d78aea2a413fa05c7dccd094ed888dcfa260d --checkpoint <private-checkpoint-path> --json
 
 # Recovery.
 node scripts/bootstrap-question-bank.mjs --pause --target quilla-dev --deployment <development-name> --run <run-id>

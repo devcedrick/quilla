@@ -3,7 +3,7 @@
     "assetId": "f01-b02-clinic-visits-image",
     "path": "references/assets/b02-clinic-visits.png",
     "mediaType": "image/png",
-    "sha256": "a44b21034ec060e52afde938c78ba7c780493ac99c007a4806874499aab03ad4",
+    "sha256": "847f94dac9bd02f7dc3993cfa3919c011b7bf3a1a9abcba64d8a0d25a2c7946e",
     "width": 1536,
     "height": 1024,
     "provenance": {
@@ -19,7 +19,7 @@
     "assetId": "f01-b02-water-use-image",
     "path": "references/assets/b02-water-use.png",
     "mediaType": "image/png",
-    "sha256": "a17b54c6ae0dd8ef362fd3b70c414d2855d1e584df534efe3cb9ef30b57d9526",
+    "sha256": "f8fb187c80514ad10e964c17d5aa53cb423e178b6310e5bd192a8aa76921dc49",
     "width": 1536,
     "height": 1024,
     "provenance": {
@@ -35,7 +35,7 @@
     "assetId": "f01-b02-project-budget-image",
     "path": "references/assets/b02-project-budget.png",
     "mediaType": "image/png",
-    "sha256": "9206d05812a4b9bfdaa295812c6a536ebabe513509b853ad082fc302dd8f2457",
+    "sha256": "fd566352c1e6c99a0a550782a251556fecc90217c69cb9d37e6c77108102c71c",
     "width": 1374,
     "height": 1145,
     "provenance": {
@@ -51,7 +51,7 @@
     "assetId": "f01-b02-relief-packs-image",
     "path": "references/assets/b02-relief-packs.png",
     "mediaType": "image/png",
-    "sha256": "1ba1829bb3e8039a7895b6257214eddfebe3fd3193a03c18bc9146b3fb5cb90c",
+    "sha256": "8308a13c0c324cf21d818770bc2b837cea921dda77a3a8f7db3f38bc02e50467",
     "width": 1536,
     "height": 1024,
     "provenance": {

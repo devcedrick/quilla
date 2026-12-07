@@ -87,3 +87,21 @@ run. No credentials, live data, question-bank source edits, deployments, imports
 publication were involved in this verification. The maintainer subsequently authorized commits, a push
 and a new issue-linked PR. The preexisting audit stash was preserved. See the
 [runbook](question-import-runbook.md) for future authorized use.
+
+## Revision 6 update (2026-11-28)
+
+The snapshot table and checksums above are the 2026-11-08/10 #95 verification and
+are preserved unchanged. Nine Family 01 chart PNGs were later re-encoded to fit the
+protected 1 MiB asset limit, which advances Family 01 to revision 6 and changes its
+dataset checksum and the frozen plan/inventory checksums:
+
+- Family 01 (revision 6) dataset SHA-256:
+  `1e19c8cf541fbc2c17e7304c3a6271dd0a57cd164e81310bf20ad123b1b27d8c`.
+- Frozen plan checksum:
+  `ffffcb83afccc6641ae70c09a63d78aea2a413fa05c7dccd094ed888dcfa260d`.
+- Ordered inventory checksum:
+  `0d2b6515bf41b0f070609ec3d89716ae38213dfe271a4dadab397ec178fbab19`.
+
+These current pins are also recorded in
+[the rehearsal document](development-import-rehearsal.md) and
+[the Family 01 validation report](family01-validation.md).

@@ -140,6 +140,12 @@ reservations. A pending asset reservation is reusable only by its uploader; if t
 bytes were never uploaded, it requires a separately authorized reconciliation
 operation. No automatic takeover or storage sweep is provided.
 
+The same rule applies after a re-encode. If a failed attempt reserved an asset and
+the same asset ID later carries different bytes, preflight reports a target
+conflict, and the abandoned pending reservation must be reconciled through that
+separately authorized operation before retrying. Clearing it by hand or editing the
+database directly is not a supported path.
+
 Resume reads the server checkpoint rather than trusting local progress. A lost
 response after a committed batch or verified upload does not cause duplicate
 content. Same-plan completed reruns add no success audit events. Different plans
@@ -313,7 +319,7 @@ registry as the importer, plus:
   `CONVEX_DEPLOY_KEY`, selected with `--deployment <name>`, `--prod
 --confirm-production`, or the environment variable;
 - the reviewed plan checksum
-  `71636e194e0e88c443478243a8f3a38276a111c0aaec813b08c9447689e29f38`.
+  `ffffcb83afccc6641ae70c09a63d78aea2a413fa05c7dccd094ed888dcfa260d`.
 
 ```powershell
 # Offline plan check; no writes.
